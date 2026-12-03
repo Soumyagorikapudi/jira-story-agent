@@ -1,0 +1,4 @@
+{
+  "_comment": "Per-Feature approval gate. Add an entry under \"features\" keyed by the Feature's Jira key. Features not listed here are created without approval.",
+  "features": {}
+}

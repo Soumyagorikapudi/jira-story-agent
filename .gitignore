@@ -1,0 +1,10 @@
+# Credentials and local state - never commit these
+mcp.json
+.env
+pending_approvals.json
+__pycache__/
+.venv/
+
+# Project background material is private by default; only the README is tracked
+context/*
+!context/README.md

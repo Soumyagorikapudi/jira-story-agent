@@ -1,0 +1,12 @@
+{
+  "_comment": "Project-specific settings. Change project_key to your Jira project key before first use.",
+  "project_key": "PROJ",
+  "story_issue_type": "Story",
+  "feature_issue_type": "Feature",
+  "model": "claude-opus-5-5",
+  "default_labels": [],
+  "acceptance_criteria_field": "",
+  "approvers_field": "",
+  "pending_approval_status": "Pending Approval",
+  "rejected_status": "Cancel"
+}

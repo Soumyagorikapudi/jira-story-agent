@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "atlassian": {
+      "env": {
+        "JIRA_URL": "https://your-company.atlassian.net",
+        "JIRA_USERNAME": "<your-email>",
+        "JIRA_API_TOKEN": "<your-atlassian-api-token>"
+      }
+    }
+  }
+}
