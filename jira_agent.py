@@ -840,6 +840,21 @@ def main() -> int:
     parser.add_argument("--ask", metavar="QUESTION", help="Ask a question about the project context instead of creating a story.")
     parser.add_argument("--check-approvals", action="store_true", help="Check Jira for approver decisions on pending stories.")
     parser.add_argument("--selfcheck", action="store_true", help="Verify configuration and authentication without creating anything.")
+    storyiq = parser.add_argument_group("StoryIQ backlog workflow (see docs/ROADMAP.md)")
+    storyiq.add_argument("--decompose", metavar="FEATURE", help="Decompose a Feature (key or name) into a backlog of stories.")
+    storyiq.add_argument("--sources", metavar="PATH", nargs="+", help="Requirement/rule source files for --decompose.")
+    storyiq.add_argument("--ux", metavar="PATH", nargs="+", help="UX source files (screens and states) for --decompose.")
+    storyiq.add_argument("--show", metavar="BACKLOG", help="Summarise a saved backlog (Feature key or .json path).")
+    storyiq.add_argument("--coverage", metavar="BACKLOG", help="Print the requirement coverage matrix and its findings.")
+    storyiq.add_argument("--dependencies", metavar="BACKLOG", help="Classify story dependencies and save them.")
+    storyiq.add_argument("--review", metavar="BACKLOG", help="Review for conflicts, UX contradictions and critical ambiguity.")
+    storyiq.add_argument("--quality", metavar="BACKLOG", help="Check story quality rules and UX gaps.")
+    storyiq.add_argument("--readiness", metavar="BACKLOG", help="Definition-of-Ready gate: Sprint Ready / Conditionally Ready / Not Ready.")
+    storyiq.add_argument("--revise", metavar="BACKLOG", help="Revise stories from refinement feedback (needs --feedback).")
+    storyiq.add_argument("--feedback", metavar="FILE", help="JSON list of feedback items: {source, story_id, text}.")
+    storyiq.add_argument("--publish", metavar="BACKLOG", help="Create or update approved stories in Jira under the Feature.")
+    storyiq.add_argument("--include-not-ready", action="store_true", help="With --publish, also publish Not Ready stories.")
+    storyiq.add_argument("--yes", action="store_true", help="With --publish, skip the typed confirmation.")
     parser.add_argument("prompt", nargs="*", help="Natural-language story request (single-prompt mode).")
     args = parser.parse_args()
 
@@ -849,6 +864,11 @@ def main() -> int:
 
         if args.check_approvals:
             return run_check_approvals()
+
+        from storyiq.cli import run_command  # imported lazily so the plain story modes stay lightweight
+        storyiq_result = run_command(args)
+        if storyiq_result is not None:
+            return storyiq_result
 
         if args.ask:
             client = build_anthropic_client()

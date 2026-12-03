@@ -4,7 +4,10 @@ The current agent creates stories, answers questions from context files, and gat
 behind an approver. The capabilities below extend it from "write stories" to a full
 Feature-to-backlog workflow. Each item lists the outcome it must deliver.
 
-Status: none of these are implemented yet.
+Status: implemented in StoryIQ (`storyiq/`) and driven by the commands in the README's "StoryIQ"
+section. The decomposition and review stages call the model, so their output depends on the model
+and the sources. Live Jira publication has been tested only with unit tests and the dry-run plan, so
+run `--publish` against a test Feature before relying on it.
 
 ## 1. Story decomposition strategy
 

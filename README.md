@@ -100,6 +100,40 @@ python jira_agent.py --check-approvals
 - Generated stories never cite their source (no "per the meeting notes", no requirement-ID
   tags); undecided items are stated in plain language inside the acceptance criterion.
 
+## StoryIQ: Feature to backlog workflow
+
+StoryIQ takes a Feature from decomposition to Jira. Each stage reads and writes one backlog file in
+`backlogs/` (git-ignored), and each saved change keeps the previous version in `backlogs/history/`.
+
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `--decompose PROJ-123 --sources reqs.md --ux screens.md` | Extracts requirements and rules, proposes a slicing strategy and drafts stories (functional and non-user types) |
+| 2 | `--coverage PROJ-123` | Coverage matrix: requirement/rule → stories → covered, overlap or uncovered; flags orphan stories |
+| 3 | `--dependencies PROJ-123` | Classifies blocks / blocked by / requires / parallel / external, and notes coupling caused by poor slicing |
+| 4 | `--review PROJ-123` | Model review for conflicting criteria, UX contradictions and critical ambiguity |
+| 5 | `--quality PROJ-123` | Rule checks: persona/need/value, testable criteria, fabricated personas on non-user stories, oversized stories, UX gaps |
+| 6 | `--readiness PROJ-123` | Definition-of-Ready gate per story: Sprint Ready / Conditionally Ready / Not Ready |
+| 7 | `--revise PROJ-123 --feedback feedback.json` | Maps developer/QE/architect feedback to stories, shows changes and cross-story impacts, keeps Feature intent |
+| 8 | `--publish PROJ-123` | Shows a plan, then (after a typed `yes`) creates or updates stories under the Feature, adds blocks links and reference links |
+
+Other commands: `--show PROJ-123` summarises a backlog. `--publish` skips Not Ready stories unless
+`--include-not-ready` is given.
+
+Feedback file format:
+
+```json
+[
+  {"source": "qe", "story_id": "S2", "text": "The retry limit boundary (3 vs 5) is not stated."},
+  {"source": "architect", "story_id": "", "text": "Use the existing event bus instead of polling."}
+]
+```
+
+Non-user stories (enabler, integration, data, accessibility, telemetry, security, technical dependency) are
+labelled with their type and carry no persona. In Jira they get a `storyiq-<type>` label.
+
+Model calls use adaptive thinking at high effort, and the reply is validated against a schema. If a reply
+is malformed, the error is sent back once for correction.
+
 ## Tests
 
 ```bash

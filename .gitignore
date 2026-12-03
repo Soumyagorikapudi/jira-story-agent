@@ -5,6 +5,9 @@ pending_approvals.json
 __pycache__/
 .venv/
 
+# StoryIQ backlogs contain project content (requirements, stories, saved versions)
+backlogs/
+
 # Project background material is private by default; only the README is tracked
 context/*
 !context/README.md
